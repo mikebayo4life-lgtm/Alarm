@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alarm App</title>
+
+    <!-- <link rel="stylesheet" href="alarm.css"> -->
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(360deg, black, white);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        width: 350px;
+        padding: 30px;
+        border-radius: 20px;
+        background: white;
+        text-align: center;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .title {
+        margin-bottom: 20px;
+        color: #243b55;
+    }
+
+    #clock {
+        font-size: 45px;
+        margin-bottom: 25px;
+        color: #141e30;
+    }
+
+    .inputBox {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    input {
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #243b55;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #243b55;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #showAlarm {
+        border-radius: 10px;
+        border: 3px solid #243b55;
+        margin-top: 20px;
+        color: #141e30;
+        font-size: 15px;
+        padding: 10px;
+        font-family: cursive;
+    }
+</style>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">
+            Alarm Clock
+        </h1>
+
+        <h3 id="clock">---------</h3>
+
+        <div class="inputBox">
+
+            <input type="time" id="alarmTime">
+
+            <button id="setAlarm">
+                Set Alarm
+            </button>
+
+            <button id="stopAlarm">
+                Stop Alarm
+            </button>
+
+        </div>
+
+        <div id="showAlarm">
+            No Alarm Set
+        </div>
+
+    </div>
+
+    <audio id="alarmSound" src="10-Asake-Oba-(JustNaija.com).mp3"></audio>
+
+    <script>
+        let clock = document.getElementById("clock");
+        let sound = document.getElementById("alarmSound");
+
+        let alarmTime = "";
+
+        setInterval(() => {
+            let now = new Date();
+
+            clock.innerHTML = now.toLocaleTimeString();
+
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+
+            // if (hours < 10) {
+            //     hours = "0" + hours;
+            // }
+
+            // if (minutes < 10) {
+            //     minutes = "0" + minutes;
+            // }
+
+            // let currentTime = hours + ":" + minutes;
+
+            if (currentTime === alarmTime) {
+                sound.play();
+                alarmTime = "";
+            }
+
+        }, 1000);
+
+        document.getElementById("setAlarm").addEventListener("click", () => {
+
+            alarmTime = document.getElementById("alarmTime").value;
+
+            document.getElementById("showAlarm").innerHTML =
+                "Alarm set for" + " " + alarmTime;
+        })
+
+
+
+
+        document.getElementById("stopAlarm").addEventListener("click", () => {
+            sound.pause();
+        })
+
+
+        // sound.currentTime = 0;
+
+    </script>
+
+</body>
+
+</html>
